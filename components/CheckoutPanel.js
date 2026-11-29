@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabaseClient'
 import { getWallet, refreshWallet, subscribeWallet } from '../lib/walletCache'
 import { useShop } from './ShopContext'
+import CkSelect from './CkSelect'
+import PdTopBar from './PdTopBar'
 import {
   DHAKA_CITY, DEFAULT_SETTINGS, fetchDeliverySettings,
   deliveryFor, getProfile, setProfile, saveOrder
@@ -47,6 +49,8 @@ export default function CheckoutPanel() {
   const [address, setAddress] = useState('')
   const [addrType, setAddrType] = useState('Home')
   const [note, setNote] = useState('')
+  const [postcode, setPostcode] = useState('1234')
+  const [email, setEmail] = useState('')
   const [couponInput, setCouponInput] = useState('')
   const [coupon, setCoupon] = useState(null)
   const [couponMsg, setCouponMsg] = useState({ text: '', bad: false })
@@ -72,6 +76,8 @@ export default function CheckoutPanel() {
       if (!live) return
       const id = data.session ? data.session.user.id : null
       setUid(id)
+      const em = data.session && data.session.user ? data.session.user.email : ''
+      if (em) setEmail(v => v || em)
       setAuthChecked(true)
       if (!id) { setWalletBal(0); return }
       const w = getWallet(id)
@@ -214,6 +220,7 @@ export default function CheckoutPanel() {
     if (!cart.length) { showToast(t('Your cart is empty.')); return }
     const nm = name.trim()
     const ph = phone.trim()
+    if (email.trim() && !/^\S+@\S+\.\S+$/.test(email.trim())) { showToast(t('Please enter a valid email address.')); return }
     if (!nm || !ph) { showToast(t('Please fill in your name and phone number.')); return }
     if (method === 'home_delivery' && (!region || !city || !area || !address.trim())) {
       showToast(t('Please fill in region, city, area and address.')); return
@@ -224,7 +231,7 @@ export default function CheckoutPanel() {
       let profile = getProfile()
       if (!profile || !profile.id) {
         const { data: newId, error: pErr } = await supabase.rpc('create_customer_profile', {
-          p_name: nm, p_phone: ph, p_email: null
+          p_name: nm, p_phone: ph, p_email: email.trim() || null
         })
         if (pErr || !newId) {
           console.error(pErr)
@@ -240,6 +247,8 @@ export default function CheckoutPanel() {
       const fullAddress = [addr, isHome ? area : '', isHome ? subArea : '', isHome ? cityLabel : '', isHome ? region : '']
         .filter(Boolean).join(', ')
       const noteBase = [
+        isHome && postcode.trim() ? `Postcode: ${postcode.trim()}` : '',
+        email.trim() ? `Email: ${email.trim()}` : '',
         isHome && subArea ? `${city === DHAKA_CITY ? 'Sub Area' : 'Union'}: ${subArea}` : '',
         isHome && addrType ? `Address Type: ${addrType}` : '',
         note.trim()
@@ -332,9 +341,10 @@ export default function CheckoutPanel() {
   return (
     <>
       <div className={`panel ckPanel${show ? ' show' : ''}`}>
+        <PdTopBar onBack={closePanel} />
+        <div className="ckBody">
         <div className="ckHead">
           <h2 className="ckTitle">{tt('Checkout')}</h2>
-          <button className="close" onClick={closePanel}>×</button>
         </div>
 
         {authChecked && !uid && (
@@ -373,11 +383,6 @@ export default function CheckoutPanel() {
             <input id="coName" type="text" className={`ckIn${bad('name', name)}`} value={name} onChange={e => setName(e.target.value)} onBlur={() => seeIt('name')} autoComplete="name" />
           </p>
 
-          <p className="ckRow">
-            <label htmlFor="coPhone">{tt('Phone')}&nbsp;<span className="ckReq">*</span></label>
-            <input id="coPhone" type="tel" className={`ckIn${bad('phone', phone)}`} value={phone} onChange={e => setPhone(e.target.value)} onBlur={() => seeIt('phone')} autoComplete="tel" />
-          </p>
-
           <div className="ckRow">
             <label>{tt('Delivery method')}</label>
             <ul className="ckPayList ckShipList">
@@ -399,27 +404,28 @@ export default function CheckoutPanel() {
           {method === 'home_delivery' ? (
             <>
               <p className="ckRow">
+                <CkSelect id="coCountry" label="Country" value="BD" options={[{ value: 'BD', label: 'Bangladesh' }]} />
+              </p>
+
+              <p className="ckRow">
                 <label htmlFor="coRegion">{tt('Region')}&nbsp;<span className="ckReq">*</span></label>
-                <select id="coRegion" className={`ckIn ckSel${bad('region', region)}`} aria-label="Select Region" value={region} onChange={e => onRegion(e.target.value)} onBlur={() => seeIt('region')}>
-                  <option value="">{t('Select Region')}</option>
-                  {regions.map(r => <option key={r.id} value={r.label}>{r.label}</option>)}
-                </select>
+                <CkSelect id="coRegion" label="Select Region" value={region} placeholder={t('Select Region')}
+                  options={regions.map(r => ({ value: r.label, label: r.label }))}
+                  onChange={onRegion} onBlur={() => seeIt('region')} invalid={bad('region', region) !== ''} />
               </p>
 
               <p className="ckRow">
                 <label htmlFor="coCity">{tt('City / District')}&nbsp;<span className="ckReq">*</span></label>
-                <select id="coCity" className={`ckIn ckSel${bad('city', city)}`} aria-label="Select City" value={city} onChange={e => onCity(e.target.value)} onBlur={() => seeIt('city')} disabled={!cities.length}>
-                  <option value="">{t('Select City')}</option>
-                  {cities.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
-                </select>
+                <CkSelect id="coCity" label="Select City" value={city} placeholder={t('Select City')} disabled={!cities.length}
+                  options={cities.map(c => ({ value: c.value, label: c.label }))}
+                  onChange={onCity} onBlur={() => seeIt('city')} invalid={bad('city', city) !== ''} />
               </p>
 
               <p className="ckRow">
                 <label htmlFor="coArea">{tt('Area / Thana')}&nbsp;<span className="ckReq">*</span></label>
-                <select id="coArea" className={`ckIn ckSel${bad('area', area)}`} aria-label="Select Area" value={area} onChange={e => onArea(e.target.value)} onBlur={() => seeIt('area')} disabled={!areas.length}>
-                  <option value="">{t('Select Area')}</option>
-                  {areas.map(a => <option key={a.id} value={a.label}>{a.label}</option>)}
-                </select>
+                <CkSelect id="coArea" label="Select Area" value={area} placeholder={t('Select Area')} disabled={!areas.length}
+                  options={areas.map(a => ({ value: a.label, label: a.label }))}
+                  onChange={onArea} onBlur={() => seeIt('area')} invalid={bad('area', area) !== ''} />
               </p>
 
               {areas.length > 0 && (
@@ -428,16 +434,15 @@ export default function CheckoutPanel() {
                     {city === DHAKA_CITY ? tt('Sub area') : tt('Union')}&nbsp;
                     {city === DHAKA_CITY && <span className="ckOptional">({tt('optional')})</span>}
                   </label>
-                  <select id="coSubArea" className="ckIn ckSel" aria-label={city === DHAKA_CITY ? 'Select Subarea' : 'Select Union'} value={subArea} onChange={e => setSubArea(e.target.value)} disabled={!subAreas.length}>
-                    <option value="">{t(city === DHAKA_CITY ? 'Select Subarea' : 'Select Union')}</option>
-                    {subAreas.map(s => <option key={s} value={s}>{s}</option>)}
-                  </select>
+                  <CkSelect id="coSubArea" label={city === DHAKA_CITY ? 'Select Subarea' : 'Select Union'} value={subArea}
+                    placeholder={t(city === DHAKA_CITY ? 'Select Subarea' : 'Select Union')} disabled={!subAreas.length}
+                    options={subAreas.map(s => ({ value: s, label: s }))} onChange={setSubArea} />
                 </p>
               )}
 
               <p className="ckRow">
                 <label htmlFor="coAddress">{tt('Street address')}&nbsp;<span className="ckReq">*</span></label>
-                <textarea id="coAddress" rows="2" className={`ckIn${bad('address', address)}`} value={address} onChange={e => setAddress(e.target.value)} onBlur={() => seeIt('address')} placeholder={tt('House number and street name')} />
+                <textarea id="coAddress" rows="1" className={`ckIn ckAddr${bad('address', address)}`} value={address} onChange={e => setAddress(e.target.value)} onBlur={() => seeIt('address')} placeholder={tt('House number and street name')} />
               </p>
 
               <div className="ckRow">
@@ -457,12 +462,30 @@ export default function CheckoutPanel() {
                   </li>
                 </ul>
               </div>
+
+              <p className="ckRow">
+                <label htmlFor="coPost">{tt('Postcode / ZIP')}&nbsp;<span className="ckOptional">({tt('optional')})</span></label>
+                <span className="ckWrap">
+                  <input id="coPost" type="text" className="ckIn" value={postcode} onChange={e => setPostcode(e.target.value)} placeholder="1234" autoComplete="postal-code" />
+                  <span className="ckDesc">{tt('Write "1234" if unsure ( For BD orders only )')}</span>
+                </span>
+              </p>
             </>
           ) : (
             <div className="ckPayBox ckPickBox">
               <p>{tt('Collect your order from our store:')}<br /><b>{settings.pickup_address}</b></p>
             </div>
           )}
+
+          <p className="ckRow">
+            <label htmlFor="coPhone">{tt('Phone')}&nbsp;<span className="ckReq">*</span></label>
+            <input id="coPhone" type="tel" className={`ckIn${bad('phone', phone)}`} value={phone} onChange={e => setPhone(e.target.value)} onBlur={() => seeIt('phone')} autoComplete="tel" />
+          </p>
+
+          <p className="ckRow">
+            <label htmlFor="coEmail">{tt('Email address')}&nbsp;<span className="ckOptional">({tt('optional')})</span></label>
+            <input id="coEmail" type="email" className="ckIn" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" />
+          </p>
 
           <h3 className="ckH3">{tt('Additional information')}</h3>
           <p className="ckRow">
@@ -526,10 +549,14 @@ export default function CheckoutPanel() {
                   <label className="ckOpt">
                     <input type="radio" name="coPayment" checked={payment === 'ONLINE'} onChange={() => setPayment('ONLINE')} />
                     {tt('Pay Online')}
-                    {(settings.payment_logos || []).map((url, i) => (
-                      <img key={i} src={url} alt="" onError={e => { e.currentTarget.style.display = 'none' }} />
-                    ))}
                   </label>
+                  {(settings.payment_logos || []).length > 0 && (
+                    <div className="ckLogos">
+                      {(settings.payment_logos || []).map((url, i) => (
+                        <img key={i} src={url} alt="" onError={e => { e.currentTarget.style.display = 'none' }} />
+                      ))}
+                    </div>
+                  )}
                   {payment === 'ONLINE' && (
                     <div className="ckPayBox"><p>{tt('Pay securely by Credit/Debit card, Internet banking or Mobile banking through Paymently.')}</p></div>
                   )}
@@ -542,6 +569,7 @@ export default function CheckoutPanel() {
             </div>
           </div>
         </form>
+        </div>
       </div>
 
       <div className={`panel${showSuccess ? ' show' : ''}`}>
