@@ -39,10 +39,9 @@ export default function CkSelect({ id, label, value, options, placeholder, disab
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
 
-  // search box gets the cursor, the chosen row is scrolled into view
+  // the chosen row is scrolled into view (the keyboard opens only when the search box is tapped)
   useEffect(() => {
     if (!open) return
-    if (inp.current) inp.current.focus({ preventScroll: true })
     const ul = list.current
     if (ul && hi >= 0 && ul.children[hi]) ul.scrollTop = Math.max(0, ul.children[hi].offsetTop - 60)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -55,13 +54,19 @@ export default function CkSelect({ id, label, value, options, placeholder, disab
     else if (e.key === 'Escape') { e.preventDefault(); closeIt() }
   }
 
+  function onBoxClick(e) {
+    if (disabled) return
+    if (e.target && e.target.closest && e.target.closest('.select2-dropdown')) return
+    if (open) closeIt(); else openIt()
+  }
+
   const cls = 'select2-container select2-container--default select2-container--below'
     + (open ? ' select2-container--open' : '')
     + (disabled ? ' select2-container--disabled' : '')
     + (invalid ? ' ckS2Bad' : '')
 
   return (
-    <div ref={box} id={id} className={cls}>
+    <div ref={box} id={id} className={cls} onClick={onBoxClick}>
       <div
         className="select2-selection select2-selection--single"
         role="combobox"
@@ -69,9 +74,9 @@ export default function CkSelect({ id, label, value, options, placeholder, disab
         aria-expanded={open}
         aria-disabled={disabled ? 'true' : 'false'}
         tabIndex={disabled ? -1 : 0}
-        onClick={() => (open ? closeIt() : openIt())}
         onKeyDown={e => {
-          if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); if (!open) openIt() }
+          if (open) { onKey(e); return }
+          if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); openIt() }
         }}
       >
         <span className={'select2-selection__rendered' + (cur ? '' : ' ckPh')}>{cur ? cur.label : placeholder}</span>

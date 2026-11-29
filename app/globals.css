@@ -2596,3 +2596,7 @@ body:has(.ckPanel.show) .overlay:has(+ .drawer){z-index:699}
 .ckPanel .ckPayList li img.ckPmLogo{display:block;margin:2px 0 4px 27.592px;padding:0;max-height:2em;width:auto;max-width:60%;box-shadow:none;position:static}
 .ckPanel .ckPrivacy{margin:0 0 14.592px;font-weight:300}
 .ckPanel .ckPrivacy p{margin:0}
+
+/* select boxes: taps anywhere on the box open the list */
+.select2-container .select2-selection__rendered{pointer-events:none}
+.select2-container .select2-selection--single{cursor:pointer}
