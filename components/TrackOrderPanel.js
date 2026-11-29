@@ -138,6 +138,10 @@ export default function TrackOrderPanel() {
     setGroups(groupRows(rows))
     setListSource('phone')
     setListState('groups')
+    let want = null
+    try { want = sessionStorage.getItem('dz_track_ref'); sessionStorage.removeItem('dz_track_ref') } catch (e) {}
+    const grouped = groupRows(rows)
+    if (want && grouped[want]) setTimeout(() => viewOrderGroup(grouped[want]), 0)
     return true
   }
 

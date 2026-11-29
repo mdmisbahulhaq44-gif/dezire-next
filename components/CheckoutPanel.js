@@ -7,6 +7,7 @@ import { useShop } from './ShopContext'
 import CkSelect from './CkSelect'
 import { ALL_COUNTRIES as COUNTRIES } from '../lib/allCountries'
 import PdTopBar from './PdTopBar'
+import ThankYou from './ThankYou'
 import {
   DHAKA_CITY, DEFAULT_SETTINGS, fetchDeliverySettings,
   deliveryFor, getProfile, setProfile, saveOrder
@@ -32,6 +33,7 @@ export default function CheckoutPanel() {
   const { cart, cartSubtotal, activePanel, closePanel, clearCart, showToast, setLastOrder, openSuccess, lastOrder, paymentReturn, openAccount, t } = useShop()
   const show = activePanel === 'checkout'
   const showSuccess = activePanel === 'success'
+  const tyOrder = showSuccess ? (paymentReturn ? (paymentReturn.isPaid ? paymentReturn.orderRef : null) : (lastOrder ? lastOrder.orderRef : null)) : null
 
   const [loaded, setLoaded] = useState(false)
   const [settings, setSettings] = useState(DEFAULT_SETTINGS)
@@ -586,7 +588,9 @@ export default function CheckoutPanel() {
         </div>
       </div>
 
-      <div className={`panel${showSuccess ? ' show' : ''}`}>
+      <ThankYou show={!!tyOrder} orderRef={tyOrder} />
+
+      <div className={`panel${showSuccess && !tyOrder ? ' show' : ''}`}>
         <div className="panelHead">
           <h2>{paymentReturn ? (paymentReturn.isPaid ? t('Payment Successful!') : t('Payment Not Completed')) : t('Order Placed!')}</h2>
           <button className="close" onClick={closePanel}>×</button>

@@ -2603,3 +2603,70 @@ body:has(.ckPanel.show) .overlay:has(+ .drawer){z-index:699}
 
 /* select boxes: text is no longer clipped at the top and bottom (box height stays the same) */
 .ckPanel .select2-selection__rendered{padding-top:6px;padding-bottom:6px;margin-top:-6px;margin-bottom:-6px}
+
+/* ck-thankyou: thank-you page after an order, values from the reference plugin css (mobile rules) */
+.tyPanel .tyWrap{max-width:720px;margin:30px auto;position:relative;color:#000;font-size:14.592px;line-height:1.88;font-weight:300}
+.tyPanel .tyWrap *{box-sizing:border-box}
+.tyPanel .tyClear:before,.tyPanel .tyClear:after{content:'';display:block}
+.tyPanel .tyClear:after{clear:both}
+.tyPanel .tyOrderInfo{position:relative;padding-left:60px}
+.tyPanel .tyCircle{display:flex;justify-content:center;align-items:center;border-radius:50%;border:2px solid #1291ff;width:50px;height:50px;position:absolute;left:0;top:4px;overflow:hidden}
+.tyPanel .tyOrderNo{font-size:18px;line-height:22px;color:#7e7e7e}
+.tyPanel .tyUserN{margin-bottom:15px;font-size:24px;line-height:30px;color:#000}
+.tyPanel .tyBox{margin-bottom:30px;padding:15px;border:1px solid #d9d9d9;position:relative;background:#fff}
+.tyPanel .tyTitle{margin:0 0 15px;font-size:20px;line-height:24px;font-weight:400;color:#000;text-align:left}
+.tyPanel .tyWrap p{margin:0 0 .5em;padding:0}
+.tyPanel .tyBox p:last-child{margin-bottom:0;padding-bottom:0}
+.tyPanel .tyCust p{margin:0 0 10px;padding:0}
+.tyPanel .tyCust .tyB{margin:0 0 10px}
+.tyPanel .tyCust strong{font-weight:700}
+.tyPanel .ty2L,.tyPanel .ty2R{width:100%;float:none}
+.tyPanel .ty2L{margin-bottom:20px}
+.tyPanel .ty2R{margin-left:0}
+.tyPanel .tyGap{clear:both;height:15px}
+.tyPanel .tyCust .ty2L:last-child{margin-bottom:0}
+.tyPanel .tyCust .ty2L:last-child p:last-child{margin-bottom:0}
+/* order details */
+.tyPanel .tyOD{padding:15px}
+.tyPanel .tyProList{font-size:15px;line-height:20px;color:#4c4c4c;font-weight:400}
+.tyPanel .tyLeft{width:75%;float:left;padding:10px 10px 15px}
+.tyPanel .tyRight{text-align:right;width:25%;float:left;padding:10px 10px 15px}
+.tyPanel .tyImg{position:relative;width:50px;float:left}
+.tyPanel .tyImg img{border-radius:4px;border:1px solid #ebebeb;display:block;width:100%;height:auto;max-width:100%}
+.tyPanel .tyNoImg{display:block;width:100%;padding-top:100%;border-radius:4px;border:1px solid #ebebeb;background:#f3f3f3}
+.tyPanel .tyQty{background:#7c7c7c;position:absolute;top:-8px;right:-8px;width:20px;height:20px;font-size:11px;line-height:20px;color:#fff;font-weight:700;border-radius:50%;text-align:center}
+.tyPanel .tyName{padding-left:65px}
+.tyPanel .tyName a{color:#4c4c4c;text-decoration:none;background:none}
+.tyPanel .tyT{display:block}
+.tyPanel .tyTable{width:100%;border-collapse:collapse;border:none;border-top:1px solid #ebebeb;margin:0}
+.tyPanel .tyTable tr{display:table-row}
+.tyPanel .tyTable th{width:75%;text-align:left;padding:5px 10px 5px 10px}
+.tyPanel .tyTable td{width:25%;text-align:right;padding:5px 10px 5px 10px}
+.tyPanel .tyTable th,.tyPanel .tyTable td{display:table-cell;border:none;font-size:15px;line-height:20px;color:#4c4c4c;font-weight:400;background:none;text-transform:none;vertical-align:top}
+.tyPanel .tyTable tr:first-child th,.tyPanel .tyTable tr:first-child td{padding-top:15px}
+.tyPanel .tyTable tr:nth-last-child(2) th,.tyPanel .tyTable tr:nth-last-child(2) td{padding-bottom:15px}
+.tyPanel .tyTable tr:last-child th,.tyPanel .tyTable tr:last-child td{padding-top:15px;border-top:1px solid #ebebeb}
+.tyPanel .tyTable tr:last-child td{font-size:18px;line-height:22px}
+.tyPanel .tyVia{font-size:80%}
+/* banner + text boxes */
+.tyPanel .tyImgBox .tyImgW{margin-top:20px;margin-bottom:15px}
+.tyPanel .tyImgBox img{display:block;margin:auto;width:auto;max-width:100%;height:auto}
+.tyPanel .tyCenter{text-align:center}
+.tyPanel .tyText .tyContent{text-align:left}
+/* sidebar search + recently viewed */
+.tyPanel .tySide{margin:0 0 29.184px}
+.tyPanel .tySearchIn{display:flex;flex:auto;flex-wrap:nowrap;max-width:100%;width:278px;background:#fff;border:1px solid #949494;box-sizing:border-box;padding:4px}
+.tyPanel .tySearchInput{flex-grow:1;min-width:3rem;border:none;border-radius:0;padding:0 4px;line-height:1;font:inherit;background:transparent;color:inherit;outline:none;box-shadow:none;-webkit-appearance:none;appearance:none}
+.tyPanel .tySearchBtn{margin-left:10px;word-break:normal;line-height:0;background:#32373c;color:#fff;border:0;border-radius:12px;padding:.7em 1em;cursor:pointer}
+.tyPanel .tySearchBtn svg{fill:currentColor;height:1.25em;min-height:24px;min-width:24px;width:1.25em;vertical-align:text-bottom}
+.tyPanel .tyRecent{margin-top:29.184px}
+.tyPanel .tyWTitle{font-family:'LatoRef',sans-serif;font-weight:400;font-size:23.34px;line-height:1.23em;margin:0 0 1em;color:#000}
+.tyPanel .tyList{list-style:none;margin:0;padding:0}
+.tyPanel .tyList li{position:relative;list-style:none;padding:.6em 0 .6em 5em;min-height:5em;border-bottom:1px solid #ddd;margin:0;line-height:1.5}
+.tyPanel .tyList li:last-child{border-bottom:none}
+.tyPanel .tyList li a{display:block;font-weight:500;margin-bottom:.33em;color:#3a3a3a;text-decoration:none}
+.tyPanel .tyList li img{position:absolute;left:0;top:50%;transform:translateY(-50%);width:4em;height:4em;margin:0;object-fit:cover;box-shadow:none}
+.tyPanel .tyPrice{display:block;color:#3a3a3a}
+.tyPanel.ckPanel{padding-bottom:0}
+@media (max-width:480px){.tyPanel .tyOD{padding:3px}.tyPanel .tyTable th{padding:5px 10px 5px 10px}}
+@media (max-width:374px){.tyPanel .tyLeft,.tyPanel .tyTable th{padding-left:0}.tyPanel .tyRight,.tyPanel .tyTable td{padding-right:0}}
