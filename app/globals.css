@@ -2600,3 +2600,6 @@ body:has(.ckPanel.show) .overlay:has(+ .drawer){z-index:699}
 /* select boxes: taps anywhere on the box open the list */
 .select2-container .select2-selection__rendered{pointer-events:none}
 .select2-container .select2-selection--single{cursor:pointer}
+
+/* select boxes: text is no longer clipped at the top and bottom (box height stays the same) */
+.ckPanel .select2-selection__rendered{padding-top:6px;padding-bottom:6px;margin-top:-6px;margin-bottom:-6px}
