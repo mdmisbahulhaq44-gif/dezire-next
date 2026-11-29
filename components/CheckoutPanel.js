@@ -5,7 +5,7 @@ import { supabase } from '../lib/supabaseClient'
 import { getWallet, refreshWallet, subscribeWallet } from '../lib/walletCache'
 import { useShop } from './ShopContext'
 import CkSelect from './CkSelect'
-import { COUNTRIES } from '../lib/countries'
+import { ALL_COUNTRIES as COUNTRIES } from '../lib/allCountries'
 import PdTopBar from './PdTopBar'
 import {
   DHAKA_CITY, DEFAULT_SETTINGS, fetchDeliverySettings,
