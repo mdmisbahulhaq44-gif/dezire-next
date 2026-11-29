@@ -55,6 +55,7 @@ export default function CheckoutPanel() {
   const [coupon, setCoupon] = useState(null)
   const [couponMsg, setCouponMsg] = useState({ text: '', bad: false })
   const [payment, setPayment] = useState('COD')
+  const [payIdx, setPayIdx] = useState(0)
   const [busy, setBusy] = useState(false)
   const [uid, setUid] = useState(null)
   const [authChecked, setAuthChecked] = useState(false)
@@ -196,6 +197,7 @@ export default function CheckoutPanel() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cartKey, phone, coupon?.code])
 
+  const payMethods = (settings.payment_methods && settings.payment_methods.length) ? settings.payment_methods : [{ name: '', logo: '' }]
   const delivery = deliveryFor(settings, cartSubtotal, method, city)
   const discount = coupon ? Math.min(Number(coupon.discount) || 0, cartSubtotal) : 0
   const total = cartSubtotal - discount + delivery.charge
@@ -249,6 +251,7 @@ export default function CheckoutPanel() {
       const noteBase = [
         isHome && postcode.trim() ? `Postcode: ${postcode.trim()}` : '',
         email.trim() ? `Email: ${email.trim()}` : '',
+        payment === 'ONLINE' && payMethods[payIdx] && payMethods[payIdx].name ? `Pay via: ${payMethods[payIdx].name}` : '',
         isHome && subArea ? `${city === DHAKA_CITY ? 'Sub Area' : 'Union'}: ${subArea}` : '',
         isHome && addrType ? `Address Type: ${addrType}` : '',
         note.trim()
@@ -536,6 +539,18 @@ export default function CheckoutPanel() {
 
             <div className="ckPayment">
               <ul className="ckPayList">
+                {payMethods.map((m, i) => (
+                  <li key={i}>
+                    <label className="ckOpt ckPm">
+                      <input type="radio" name="coPayment" checked={payment === 'ONLINE' && payIdx === i} onChange={() => { setPayment('ONLINE'); setPayIdx(i) }} />
+                      {m.name || tt('Pay Online')}
+                      {m.logo && <img className="ckPmLogo" src={m.logo} alt={m.name || ''} onError={e => { e.currentTarget.style.display = 'none' }} />}
+                    </label>
+                    {payment === 'ONLINE' && payIdx === i && (
+                      <div className="ckPayBox"><p>{tt('Pay securely by Credit/Debit card, Internet banking or Mobile banking through Paymently.')}</p></div>
+                    )}
+                  </li>
+                ))}
                 <li>
                   <label className="ckOpt">
                     <input type="radio" name="coPayment" checked={payment === 'COD'} onChange={() => setPayment('COD')} />
@@ -545,23 +560,11 @@ export default function CheckoutPanel() {
                     <div className="ckPayBox"><p>{tt('Pay with cash upon delivery.')}</p></div>
                   )}
                 </li>
-                <li>
-                  <label className="ckOpt">
-                    <input type="radio" name="coPayment" checked={payment === 'ONLINE'} onChange={() => setPayment('ONLINE')} />
-                    {tt('Pay Online')}
-                  </label>
-                  {(settings.payment_logos || []).length > 0 && (
-                    <div className="ckLogos">
-                      {(settings.payment_logos || []).map((url, i) => (
-                        <img key={i} src={url} alt="" onError={e => { e.currentTarget.style.display = 'none' }} />
-                      ))}
-                    </div>
-                  )}
-                  {payment === 'ONLINE' && (
-                    <div className="ckPayBox"><p>{tt('Pay securely by Credit/Debit card, Internet banking or Mobile banking through Paymently.')}</p></div>
-                  )}
-                </li>
               </ul>
+
+              <div className="ckPrivacy">
+                <p>{tt('Your personal data will be used to process your order, support your experience throughout this website, and for other purposes described in our')} <a href="/privacy" target="_blank" rel="noopener noreferrer">{tt('privacy policy')}</a>.</p>
+              </div>
 
               <button type="submit" className="ckPlace" disabled={busy || cart.length === 0}>
                 {busy ? tt('Placing order...') : tt('Place order')}

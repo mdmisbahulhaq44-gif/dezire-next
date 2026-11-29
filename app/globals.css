@@ -2590,3 +2590,9 @@ body:has(.ckPanel.show) .overlay:has(+ .drawer){z-index:699}
 .ckPanel .ckWrap{display:block;font-weight:300}
 .ckPanel .ckDesc{display:block;font-size:14.592px;line-height:1.88;font-weight:300;color:#000}
 .ckPanel .ckPayment{padding-bottom:29.184px}
+
+/* ck-paymethods */
+.ckPanel .ckPayList li label.ckPm{display:block}
+.ckPanel .ckPayList li img.ckPmLogo{display:block;margin:2px 0 4px 27.592px;padding:0;max-height:2em;width:auto;max-width:60%;box-shadow:none;position:static}
+.ckPanel .ckPrivacy{margin:0 0 14.592px;font-weight:300}
+.ckPanel .ckPrivacy p{margin:0}

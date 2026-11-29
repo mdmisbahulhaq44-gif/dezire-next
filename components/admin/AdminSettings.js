@@ -241,47 +241,62 @@ function CategoryImagesEditor({ allProducts, showToast }) {
   )
 }
 
-// ---------------- PAYMENT METHOD LOGOS ----------------
+// ---------------- PAYMENT METHODS (name + logo) ----------------
 function PaymentLogosEditor({ showToast }) {
-  const [logos, setLogos] = useState(null)
+  const [rows, setRows] = useState(null)
 
   useEffect(() => {
-    supabase.from('settings').select('value').eq('key', 'payment_logos').maybeSingle().then(({ data }) => {
+    supabase.from('settings').select('key,value').in('key', ['payment_methods', 'payment_logos']).then(({ data }) => {
+      const map = {}
+      ;(data || []).forEach(r => { map[r.key] = r.value })
       let list = []
-      if (data?.value) { try { const p = JSON.parse(data.value); if (Array.isArray(p)) list = p } catch {} }
-      setLogos(list)
+      try { const p = JSON.parse(map.payment_methods || '[]'); if (Array.isArray(p)) list = p } catch {}
+      if (!list.length) {
+        try { const p = JSON.parse(map.payment_logos || '[]'); if (Array.isArray(p)) list = p.map(u => ({ name: '', logo: u })) } catch {}
+      }
+      setRows(list.map(m => ({ name: (m && m.name) || '', logo: (m && (m.logo || m.url)) || '' })))
     })
   }, [])
 
-  function update(i, value) { setLogos(prev => prev.map((u, idx) => idx === i ? value : u)) }
-  function remove(i) { setLogos(prev => prev.filter((_, idx) => idx !== i)) }
-  function add() { setLogos(prev => [...prev, '']) }
+  function update(i, field, value) { setRows(prev => prev.map((r, idx) => idx === i ? { ...r, [field]: value } : r)) }
+  function remove(i) { setRows(prev => prev.filter((_, idx) => idx !== i)) }
+  function add() { setRows(prev => [...prev, { name: '', logo: '' }]) }
 
   async function save() {
-    const cleaned = (logos || []).map(u => (u || '').trim()).filter(Boolean)
-    const { error } = await supabase.from('settings').upsert({ key: 'payment_logos', value: JSON.stringify(cleaned) }, { onConflict: 'key' })
+    const cleaned = (rows || []).map(r => ({ name: (r.name || '').trim(), logo: (r.logo || '').trim() })).filter(r => r.name || r.logo)
+    const logos = cleaned.map(r => r.logo).filter(Boolean)
+    const { error } = await supabase.from('settings').upsert([
+      { key: 'payment_methods', value: JSON.stringify(cleaned) },
+      { key: 'payment_logos', value: JSON.stringify(logos) }
+    ], { onConflict: 'key' })
     if (error) { showToast('Could not save: ' + (error.message || 'Unknown error')); return }
-    setLogos(cleaned)
-    showToast('Payment logos updated!')
+    setRows(cleaned)
+    showToast('Payment methods updated!')
   }
 
-  if (logos === null) return <p style={{ fontSize: 12, color: 'var(--muted)' }}>Loading...</p>
+  if (rows === null) return <p style={{ fontSize: 12, color: 'var(--muted)' }}>Loading...</p>
 
   return (
     <div style={{ maxWidth: 500 }}>
-      <label style={{ display: 'block', fontSize: 12, fontWeight: 700, letterSpacing: '.5px', marginBottom: 8 }}>PAYMENT METHOD LOGOS</label>
+      <label style={{ display: 'block', fontSize: 12, fontWeight: 700, letterSpacing: '.5px', marginBottom: 8 }}>PAYMENT METHODS (NAME + LOGO)</label>
       <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 16, lineHeight: 1.6 }}>
-        Add as many payment logos as you like (bKash, Nagad, Rocket, card networks, etc.) — they always show under "Pay Online" at checkout. Paste a Cloudinary (or any) image link per row.
+        Each method shows at checkout as its own option: the name (for example bKash) with its logo just below it. The same logos also show in the "Pay With" strip above the footer. Paste a Cloudinary (or any) image link for each logo. All online methods go through the same secure payment page.
       </p>
-      {logos.length === 0 ? <p style={{ fontSize: 12, color: 'var(--muted)' }}>No logos added yet.</p> : logos.map((url, i) => (
-        <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
-          {url ? <img src={url} style={{ width: 36, height: 36, objectFit: 'contain', border: '1px solid var(--line)', borderRadius: 6, background: '#f7f7f5', flexShrink: 0 }} onError={e => { e.currentTarget.style.display = 'none' }} /> : null}
-          <input type="text" value={url} onChange={e => update(i, e.target.value)} placeholder="https://res.cloudinary.com/..." style={{ flex: 1 }} />
-          <button type="button" onClick={() => remove(i)} style={{ background: 'none', border: 0, color: 'var(--red)', fontSize: 18, cursor: 'pointer', flexShrink: 0 }}>×</button>
+      {rows.length === 0 ? <p style={{ fontSize: 12, color: 'var(--muted)' }}>No methods added yet.</p> : rows.map((r, i) => (
+        <div key={i} style={{ border: '1px solid var(--line)', borderRadius: 10, padding: 14, marginBottom: 12 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+            <b style={{ fontSize: 12, letterSpacing: '.5px' }}>METHOD {i + 1}</b>
+            <button type="button" onClick={() => remove(i)} style={{ background: 'none', border: 0, color: 'var(--red)', fontSize: 12, cursor: 'pointer' }}>Remove</button>
+          </div>
+          <label style={{ display: 'block', fontSize: 11, color: 'var(--muted)', marginBottom: 4 }}>METHOD NAME</label>
+          <input type="text" value={r.name} onChange={e => update(i, 'name', e.target.value)} placeholder="e.g. bKash" style={{ marginBottom: 10 }} />
+          <label style={{ display: 'block', fontSize: 11, color: 'var(--muted)', marginBottom: 4 }}>LOGO LINK (SHOWS UNDER THE NAME)</label>
+          <input type="text" value={r.logo} onChange={e => update(i, 'logo', e.target.value)} placeholder="https://res.cloudinary.com/..." />
+          {r.logo ? <img src={r.logo} alt="" style={{ display: 'block', maxHeight: 40, maxWidth: '60%', objectFit: 'contain', marginTop: 10 }} onError={e => { e.currentTarget.style.display = 'none' }} /> : null}
         </div>
       ))}
-      <button className="btn light" onClick={add} style={{ marginTop: 6 }}>+ ADD LOGO</button>
-      <button className="btn" onClick={save} style={{ marginTop: 10 }}>SAVE PAYMENT LOGOS</button>
+      <button type="button" onClick={add} style={{ background: 'none', border: '1px dashed var(--line)', borderRadius: 8, padding: 10, width: '100%', fontSize: 12, letterSpacing: '.5px', cursor: 'pointer', marginBottom: 14 }}>+ ADD PAYMENT METHOD</button>
+      <button className="btn" onClick={save}>SAVE PAYMENT METHODS</button>
     </div>
   )
 }
