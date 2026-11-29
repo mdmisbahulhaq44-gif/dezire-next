@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabaseClient'
 import { getWallet, refreshWallet, subscribeWallet } from '../lib/walletCache'
 import { useShop } from './ShopContext'
 import CkSelect from './CkSelect'
+import { COUNTRIES } from '../lib/countries'
 import PdTopBar from './PdTopBar'
 import {
   DHAKA_CITY, DEFAULT_SETTINGS, fetchDeliverySettings,
@@ -50,6 +51,7 @@ export default function CheckoutPanel() {
   const [addrType, setAddrType] = useState('Home')
   const [note, setNote] = useState('')
   const [postcode, setPostcode] = useState('1234')
+  const [country, setCountry] = useState('BD')
   const [email, setEmail] = useState('')
   const [couponInput, setCouponInput] = useState('')
   const [coupon, setCoupon] = useState(null)
@@ -218,6 +220,7 @@ export default function CheckoutPanel() {
     e.preventDefault()
     if (busy) return
     setTried(true)
+    if (method === 'home_delivery' && country !== 'BD') { showToast(t('We currently deliver only inside Bangladesh. International shipping is coming soon.')); return }
     if (!uid) { showToast(t('Please log in to place your order.')); return }
     if (!cart.length) { showToast(t('Your cart is empty.')); return }
     const nm = name.trim()
@@ -407,9 +410,15 @@ export default function CheckoutPanel() {
           {method === 'home_delivery' ? (
             <>
               <p className="ckRow">
-                <CkSelect id="coCountry" label="Country" value="BD" options={[{ value: 'BD', label: 'Bangladesh' }]} />
+                <CkSelect id="coCountry" label="Country" value={country}
+                  options={COUNTRIES.map(c => ({ value: c.code, label: c.name }))} onChange={setCountry} />
               </p>
 
+              {country !== 'BD' && (
+                <div className="ckInfo">{tt('We currently deliver only inside Bangladesh. International shipping is coming soon.')}</div>
+              )}
+
+              {country === 'BD' && (<>
               <p className="ckRow">
                 <label htmlFor="coRegion">{tt('Region')}&nbsp;<span className="ckReq">*</span></label>
                 <CkSelect id="coRegion" label="Select Region" value={region} placeholder={t('Select Region')}
@@ -442,6 +451,8 @@ export default function CheckoutPanel() {
                     options={subAreas.map(s => ({ value: s, label: s }))} onChange={setSubArea} />
                 </p>
               )}
+
+              </>)}
 
               <p className="ckRow">
                 <label htmlFor="coAddress">{tt('Street address')}&nbsp;<span className="ckReq">*</span></label>
