@@ -2601,8 +2601,6 @@ body:has(.ckPanel.show) .overlay:has(+ .drawer){z-index:699}
 .select2-container .select2-selection__rendered{pointer-events:none}
 .select2-container .select2-selection--single{cursor:pointer}
 
-/* select boxes: text is no longer clipped at the top and bottom (box height stays the same) */
-.ckPanel .select2-selection__rendered{padding-top:6px;padding-bottom:6px;margin-top:-6px;margin-bottom:-6px}
 
 /* ck-thankyou: thank-you page after an order, values from the reference plugin css (mobile rules) */
 .tyPanel .tyWrap{max-width:720px;margin:30px auto;position:relative;color:#000;font-size:14.592px;line-height:1.88;font-weight:300}
@@ -2677,3 +2675,7 @@ body:has(.ckPanel.show) .overlay:has(+ .drawer){z-index:699}
 
 /* ck-selh */
 .ckPanel .select2-selection__rendered{line-height:1.35}
+
+/* gorurghash match: dropdown text line-height 1.35, dotted thin focus border (their Astra form focus style) */
+.ckPanel .select2-selection__rendered{line-height:1.35}
+.ckPanel .ckIn:focus,.ckPanel .select2-container .select2-selection--single:focus{border-style:dotted;border-color:inherit;border-width:thin}
