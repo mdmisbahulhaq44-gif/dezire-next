@@ -1,0 +1,2 @@
+https://gorurghash.com/wp-content/plugins/astra-addon/addons/nav-menu/assets/css/minified/magamenu-frontend.min.css?ver=4.13.13
+https://gorurghash.com/wp-content/uploads/astra-addon/astra-addon-6b07a3bdc05240-09684399.css?ver=4.13.13
