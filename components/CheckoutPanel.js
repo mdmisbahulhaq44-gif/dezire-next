@@ -70,6 +70,8 @@ export default function CheckoutPanel() {
   const [seen, setSeen] = useState({})
   const tt = x => t(x) || x
   const seeIt = k => setSeen(o => ({ ...o, [k]: true }))
+  const typing = k => setSeen(o => ({ ...o, [k]: false }))
+  const good = (k, ok) => (seen[k] && ok ? ' ckGood' : '')
   const bad = (k, v) => ((tried || seen[k]) && !String(v || '').trim() ? ' ckBad' : '')
 
   // wallet balance of the logged-in customer (the server re-checks it when the order is placed)
@@ -97,7 +99,7 @@ export default function CheckoutPanel() {
     if (!show || loaded) return
     setLoaded(true)
     const p = getProfile()
-    if (p) { setName(p.name || ''); setPhone(p.phone || '') }
+    if (p) { setName(p.name || ''); setPhone(p.phone || ''); if (p.name) seeIt('name') }
     fetchDeliverySettings().then(setSettings)
     supabase.from('divisions').select('id,name_en,name').order('name_en', { ascending: true })
       .then(({ data }) => {
@@ -388,7 +390,7 @@ export default function CheckoutPanel() {
 
           <p className="ckRow">
             <label htmlFor="coName">{tt('Name')}&nbsp;<span className="ckReq">*</span></label>
-            <input id="coName" type="text" className={`ckIn${bad('name', name)}`} value={name} onChange={e => setName(e.target.value)} onBlur={() => seeIt('name')} autoComplete="name" />
+            <input id="coName" type="text" className={`ckIn${bad('name', name)}${good('name', name.trim() !== '')}`} value={name} onChange={e => { setName(e.target.value); typing('name') }} onBlur={() => seeIt('name')} autoComplete="name" />
           </p>
 
           <div className="ckRow">
@@ -458,7 +460,7 @@ export default function CheckoutPanel() {
 
               <p className="ckRow">
                 <label htmlFor="coAddress">{tt('Street address')}&nbsp;<span className="ckReq">*</span></label>
-                <textarea id="coAddress" rows="1" className={`ckIn ckAddr${bad('address', address)}`} value={address} onChange={e => setAddress(e.target.value)} onBlur={() => seeIt('address')} placeholder={tt('House number and street name')} />
+                <textarea id="coAddress" rows="1" className={`ckIn ckAddr${bad('address', address)}${good('address', address.trim() !== '')}`} value={address} onChange={e => { setAddress(e.target.value); typing('address') }} onBlur={() => seeIt('address')} placeholder={tt('House number and street name')} />
               </p>
 
               <div className="ckRow">
@@ -495,12 +497,12 @@ export default function CheckoutPanel() {
 
           <p className="ckRow">
             <label htmlFor="coPhone">{tt('Phone')}&nbsp;<span className="ckReq">*</span></label>
-            <input id="coPhone" type="tel" className={`ckIn${bad('phone', phone)}`} value={phone} onChange={e => setPhone(e.target.value)} onBlur={() => seeIt('phone')} autoComplete="tel" />
+            <input id="coPhone" type="tel" className={`ckIn${bad('phone', phone)}${good('phone', /^[\s#0-9_\-+/().]+$/.test(phone.trim()))}`} value={phone} onChange={e => { setPhone(e.target.value); typing('phone') }} onBlur={() => seeIt('phone')} autoComplete="tel" />
           </p>
 
           <p className="ckRow">
             <label htmlFor="coEmail">{tt('Email address')}&nbsp;<span className="ckOptional">({tt('optional')})</span></label>
-            <input id="coEmail" type="email" className="ckIn" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" />
+            <input id="coEmail" type="email" className={`ckIn${good('email', /^\S+@\S+\.\S+$/.test(email.trim()))}`} value={email} onChange={e => { setEmail(e.target.value); typing('email') }} onBlur={() => seeIt('email')} autoComplete="email" />
           </p>
 
           <h3 className="ckH3">{tt('Additional information')}</h3>

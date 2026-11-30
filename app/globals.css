@@ -2670,3 +2670,7 @@ body:has(.ckPanel.show) .overlay:has(+ .drawer){z-index:699}
 .tyPanel.ckPanel{padding-bottom:0}
 @media (max-width:480px){.tyPanel .tyOD{padding:3px}.tyPanel .tyTable th{padding:5px 10px 5px 10px}}
 @media (max-width:374px){.tyPanel .tyLeft,.tyPanel .tyTable th{padding-left:0}.tyPanel .tyRight,.tyPanel .tyTable td{padding-right:0}}
+
+/* ck-valid: green border for a filled and checked field, no grey flash on the next box (reference woocommerce-validated) */
+.ckPanel .ckIn.ckGood{border-color:rgb(104.992265644,190.9862797,40.9967203)}
+.ckPanel .select2-container--disabled .select2-selection--single{background-color:#fff}
