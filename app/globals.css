@@ -2674,3 +2674,6 @@ body:has(.ckPanel.show) .overlay:has(+ .drawer){z-index:699}
 /* ck-valid: green border for a filled and checked field, no grey flash on the next box (reference woocommerce-validated) */
 .ckPanel .ckIn.ckGood{border-color:rgb(104.992265644,190.9862797,40.9967203)}
 .ckPanel .select2-container--disabled .select2-selection--single{background-color:#fff}
+
+/* ck-selh */
+.ckPanel .select2-selection__rendered{line-height:1.35}
