@@ -1,0 +1,98 @@
+.panel.ckPanel{background:#f9f9f9;padding:0 0 48px;font-size:14.592px;line-height:1.88;font-weight:300;color:#000;text-align:left}
+.ckPanel,.ckPanel input,.ckPanel select,.ckPanel textarea,.ckPanel button{font-family:var(--font-q),'Poppins',sans-serif}
+/* header like the reference: white bar, logo left, account + search + boxed menu right */
+.ckPanel .pdTopBar{position:relative;height:70px;margin:0;padding:0 20px;background:#fff;border:0}
+.ckPanel .pdTopBar::after{display:none}
+.ckPanel .pdTopBar>.pdTopBtn:first-child{display:none}
+body:has(.ckPanel.show) .drawer{z-index:700}
+body:has(.ckPanel.show) .overlay:has(+ .drawer){z-index:699}
+.ckPanel .ckBody{padding:0 30px}
+.ckPanel .ckHead{position:relative;display:block;border:0;padding:51.6px 0 0;margin:0 0 80.4px;text-align:center;background:none}
+.ckPanel .ckTitle{font-family:'LatoRef',sans-serif;font-weight:300;font-size:36.48px;line-height:51.072px;color:#54595f;margin:0;padding:0;letter-spacing:0;text-transform:none;text-align:center}
+.ckPanel a{color:#4e4e4e;text-decoration:none}
+.ckPanel a:hover{color:#191970}
+.ckPanel .ckInfo{display:flex;flex-wrap:wrap;position:relative;padding:14.592px 29.184px 14.592px 51.072px;margin:0 0 29.184px;background:rgb(247,246,247);color:#515151;border:0;border-top:3px solid #4e4e4e;border-radius:0;list-style:none;font-size:14.592px;line-height:1.88;text-align:left}
+.ckPanel .ckInfo::before{font-family:'WooRef';content:"\e028";display:inline-block;position:absolute;top:14.592px;left:21.888px;color:#4e4e4e;line-height:1.88;font-weight:400;font-size:14.592px}
+.ckPanel .ckNote{margin:0 0 14.592px;color:#000}
+.ckPanel .ckCoupon{padding:0 0 29.184px;margin:0}
+.ckPanel .ckCoupon p{margin:0 0 7.296px}
+.ckPanel .ckCoupon .ckRow{margin:0 auto 10px;padding:0}
+.ckPanel .ckMsg{font-size:13px;color:#4e4e4e}
+.ckPanel .ckMsg.bad{color:#d65d67}
+.ckPanel .ckH3{font-family:'LatoRef',sans-serif;font-size:17.5104px;line-height:22.7635px;font-weight:700;color:#333;padding:20px 0 14px;margin:0 0 20px;border:0;border-bottom:1px solid #ddd;letter-spacing:0;text-transform:none;text-align:left;background:none}
+.ckPanel .ckForm{margin:0;padding:0}
+.ckPanel .ckRow{margin:0 0 6px;padding:3px;display:block;border:0}
+.ckPanel .ckRow>label{display:block;font-size:13.1328px;font-weight:700;line-height:2;letter-spacing:0;text-transform:none;color:#000;margin:0;padding:0}
+.ckPanel .ckReq{color:red;font-weight:700;border:0;text-decoration:none}
+.ckPanel .ckOptional{font-weight:inherit;color:inherit}
+.ckPanel .ckIn{display:inline-block;width:100%;box-sizing:border-box;margin:0;padding:10.944px;background:#fff;border:1px solid #ddd;border-radius:0;color:#666;font-size:14.592px;font-weight:300;line-height:1;outline:0;box-shadow:none;-webkit-appearance:none;appearance:none;text-transform:none;letter-spacing:0}
+.ckPanel .ckIn:focus{border-color:#4e4e4e;background-color:#fff}
+.ckPanel .ckIn.ckBad{border-color:#d65d67}
+.ckPanel textarea.ckIn{display:block;height:4em;line-height:1.5;resize:vertical}
+.ckPanel textarea.ckAddr{height:auto;min-height:44.875px;padding:10.5px 10.944px;line-height:1.5;resize:none;field-sizing:content;overflow:hidden}
+.ckPanel .ckSel{display:inline-block;padding:7.296px 29.184px 7.296px 11.6736px;border-radius:3px;line-height:normal;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg class='ast-arrow-svg' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' version='1.1' x='0px' y='0px' width='26px' height='16.043px' fill='%234B4F58' viewBox='57 35.171 26 16.043' enable-background='new 57 35.171 26 16.043' xml:space='preserve' %3E%3Cpath d='}
+.ckPanel .ckSel:disabled{opacity:1}
+.ckPanel .ckPayList{list-style:none;margin:0 0 14.592px;padding:0;text-align:left}
+.ckPanel .ckPayList li{margin:0;padding:0;line-height:2;font-weight:400;text-align:left;list-style:none}
+.ckPanel .ckPayList li input{cursor:pointer;margin:0 14.592px 0 0;width:13px;height:13px;vertical-align:baseline}
+.ckPanel .ckOpt{display:inline;cursor:pointer;font-weight:400;letter-spacing:0;text-transform:none;color:#000;font-size:14.592px;line-height:2}
+.ckPanel .ckWallet>label.ckOpt{display:block;font-size:13.1328px;font-weight:700;line-height:2}
+.ckPanel .ckWallet input{margin:-2px 8px 0 0;vertical-align:middle;width:13px;height:13px}
+.ckPanel .ckPayList li img{vertical-align:middle;margin:-2px 0 0 .5em;padding:0;position:relative;box-shadow:none;max-height:2em;width:auto;max-width:25%}
+.ckPanel .ckPayList .ckLogos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 0 27.6px;padding:2px 0 4px}
+.ckPanel .ckPayList .ckLogos img{margin:0;max-height:2em;width:auto;max-width:28%;vertical-align:middle}
+.ckPanel .ckShipList{margin:0 0 7.296px}
+.ckPanel .ckPayBox{position:relative;box-sizing:border-box;width:100%;padding:13.4246px;margin:13.4246px 0;font-size:13.4246px;line-height:20.137px;font-weight:400;border-radius:2px;background:#efefef;color:#515151}
+.ckPanel .ckPayBox::before{content:"";display:block;border:13.4246px solid #efefef;border-right-color:transparent;border-left-color:transparent;border-top-color:transparent;position:absolute;top:-13.4246px;left:0;margin:-13.4246px 0 0 26.8492px}
+.ckPanel .ckPayBox p{margin:0}
+.ckPanel .ckPickBox{margin:0 0 14.592px}
+.ckPanel .ckReviewHead{margin:0;padding:26.2656px 26.2656px 17.5104px;border:2px solid #ddd;border-bottom:0}
+.ckPanel .ckReview{padding:0 29.184px;border:2px solid #ddd;border-top:0;margin:0 0 20px}
+.ckPanel .ckTable{width:100%;margin:0 0 21.888px;border-collapse:separate;border-spacing:0;border:0;table-layout:auto;background:transparent}
+.ckPanel .ckTable th{font-weight:700;font-size:14.592px;line-height:1.88;padding:14px 12px 14px 0;text-align:left;border:0;border-bottom:1px solid #ddd;vertical-align:middle;color:#000;letter-spacing:0;text-transform:none;background:transparent}
+.ckPanel .ckTable td{font-weight:300;font-size:14.592px;line-height:1.88;padding:10px 10px 10px 0;text-align:right;border:0;border-bottom:1px solid #ddd;vertical-align:middle;color:#000;background:transparent}
+.ckPanel .ckTable thead th:last-child{text-align:right}
+.ckPanel .ckTable td.ckName{text-align:left;font-weight:500}
+.ckPanel .ckNameIn{display:flex;flex-wrap:wrap}
+.ckPanel .ckNameIn strong{font-weight:400}
+.ckPanel .ckTable tfoot tr:last-child td strong{font-weight:700}
+.ckPanel .ckWallet{margin:0 0 14.592px}
+.ckPanel .ckPlace{display:block;width:100%;box-sizing:border-box;margin:0 0 14.592px;padding:8px;background:#000;color:#fff;border:0;border-radius:12px;font-size:14.592px;font-weight:700;line-height:14.592px;letter-spacing:1px;text-transform:none;cursor:pointer;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ckPanel .ckPlace:hover{background:#222;color:#fff}
+.ckPanel .ckPlace:disabled{opacity:.5;cursor:not-allowed}
+.ckPanel .ckBtn{display:block;width:100%;box-sizing:border-box;margin:0;padding:10px 5px;background:#000;color:#fff;border:0;border-radius:12px;font-size:14.592px;font-weight:700;line-height:19.6992px;letter-spacing:1px;text-transform:none;cursor:pointer;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ckPanel .ckBtn:hover{background:#222;color:#fff}
+/* select2 look (searchable dropdowns like gorurghash) */
+.ckPanel .select2-container{box-sizing:border-box;display:block;position:relative;width:100%;margin:0;line-height:2em;vertical-align:middle}
+.ckPanel .select2-container .select2-selection--single{box-sizing:border-box;display:block;position:relative;height:auto;margin:0;padding:7.296px 29.184px 7.296px 11.6736px;background:#fff url("data:image/svg+xml,%3Csvg class='ast-arrow-svg' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' version='1.1' x='0px' y='0px' width='26px' height='16.043px' fill='%234B4F58' viewBox='57 35.171 26 16.043' enable-background='new 57 35.171 26 16.043' xml:space='preserve' %3E%3Cpath d}
+.ckPanel .select2-container--open.select2-container--below .select2-selection--single{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.ckPanel .select2-container--disabled .select2-selection--single{background-color:#eee;cursor:default}
+.ckPanel .select2-container.ckS2Bad .select2-selection--single{border-color:#d65d67}
+.ckPanel .select2-selection__rendered{display:block;padding:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#666;font-size:14.592px;font-weight:300;line-height:16px;text-align:left}
+.ckPanel .select2-dropdown{display:block;position:absolute;left:0;top:100%;box-sizing:border-box;width:100%;background:#fff;color:#000;border:1px solid #ddd;border-top:0;border-radius:0 0 4px 4px;z-index:1051}
+.ckPanel .select2-search--dropdown{display:block;padding:4px}
+.ckPanel .select2-search--dropdown .select2-search__field{display:block;width:100%;height:auto;box-sizing:border-box;margin:0;padding:6px 10.944px;background:#fff;border:1px solid #ddd;border-radius:0;box-shadow:none;outline:0;color:#000;font-size:14.592px;font-weight:300;line-height:1.3;-webkit-appearance:none;appearance:none}
+.ckPanel .select2-search__field::-webkit-search-cancel-button{-webkit-appearance:none}
+.ckPanel .select2-results{display:block}
+.ckPanel .select2-results__options{position:relative;list-style:none;margin:0;padding:0;max-height:200px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ckPanel .select2-results__option{margin:0;padding:6px 10.944px;list-style:none;color:#000;font-size:14.592px;font-weight:300;line-height:27.43px;text-align:left;cursor:pointer;user-select:none;-webkit-user-select:none}
+.ckPanel .select2-results__option[aria-selected=true]{background:#ddd}
+.ckPanel .select2-results__option[aria-disabled=true]{color:#999;cursor:default}
+.ckPanel .select2-results__option--highlighted[aria-selected]{background:rgb(50,113,166);color:#fff}
+.ckPanel .ckWrap{display:block;font-weight:300}
+.ckPanel .ckDesc{display:block;font-size:14.592px;line-height:1.88;font-weight:300;color:#000}
+.ckPanel .ckPayment{padding-bottom:29.184px}
+/* ck-paymethods */
+.ckPanel .ckPayList li label.ckPm{display:block}
+.ckPanel .ckPayList li img.ckPmLogo{display:block;margin:2px 0 4px 27.592px;padding:0;max-height:2em;width:auto;max-width:60%;box-shadow:none;position:static}
+.ckPanel .ckPrivacy{margin:0 0 14.592px;font-weight:300}
+.ckPanel .ckPrivacy p{margin:0}
+.tyPanel.ckPanel{padding-bottom:0}
+/* ck-valid: green border for a filled and checked field, no grey flash on the next box (reference woocommerce-validated) */
+.ckPanel .ckIn.ckGood{border-color:rgb(104.992265644,190.9862797,40.9967203)}
+.ckPanel .select2-container--disabled .select2-selection--single{background-color:#fff}
+/* ck-selh */
+.ckPanel .select2-selection__rendered{line-height:1.35}
+/* gorurghash match: dropdown text line-height 1.35, dotted thin focus border (their Astra form focus style) */
+.ckPanel .select2-selection__rendered{line-height:1.35}
+.ckPanel .ckIn:focus,.ckPanel .select2-container .select2-selection--single:focus{border-style:dotted;border-color:inherit;border-width:thin}
