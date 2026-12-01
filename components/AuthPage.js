@@ -15,7 +15,7 @@ export function Social() {
         <div className="the_champ_login_container">
           <ul className="the_champ_login_ul">
             <li><i className="theChampLogin theChampFacebookBackground" role="button" aria-label="Login with Facebook" title="Login with Facebook" onClick={() => soon('Facebook')}><span className="theChampFacebookLogoContainer"><span className="theChampLoginSvg theChampFacebookLoginSvg" style={{ display: 'block' }} /></span></i></li>
-            <li><i className="theChampLogin theChampGoogleBackground" role="button" aria-label="Login with Google" title="Login with Google" onClick={() => soon('Google')}><span className="theChampLoginSvg theChampGoogleLoginSvg" style={{ display: 'block' }} /></span></i></li>
+            <li><i className="theChampLogin theChampGoogleBackground" role="button" aria-label="Login with Google" title="Login with Google" onClick={() => soon('Google')}><span className="theChampLoginSvg theChampGoogleLoginSvg" style={{ display: 'block' }} /></i></li>
           </ul>
         </div>
       </div>
