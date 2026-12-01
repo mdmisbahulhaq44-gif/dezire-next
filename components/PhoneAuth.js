@@ -103,9 +103,10 @@ function PhoneField({ country, setCountry, value, setValue, inputRef, onEnter, e
         <span className="phPre">+{country.dial}</span>
         <input
           ref={inputRef}
-          type="tel"
+          type="text"
           inputMode="numeric"
-          autoComplete="tel-national"
+          name="mobile_no_x"
+          autoComplete="off"
           enterKeyHint="next"
           placeholder={country.iso === 'BD' ? '01XXXXXXXXX' : 'Mobile number'}
           value={value}
@@ -137,6 +138,20 @@ function PasswordField({ value, setValue, placeholder, inputRef, onEnter, autoCo
       />
       <button type="button" onClick={() => setShow(s => !s)}>{show ? 'HIDE' : 'SHOW'}</button>
     </div>
+  )
+}
+
+function PwRules({ pw }) {
+  const rules = [
+    ['At least 8 characters', pw.length >= 8],
+    ['A small letter (a-z)', /[a-z]/.test(pw)],
+    ['A CAPITAL letter (A-Z)', /[A-Z]/.test(pw)],
+    ['A number (0-9)', /[0-9]/.test(pw)]
+  ]
+  return (
+    <ul className="aaRules">
+      {rules.map(r => <li key={r[0]} className={r[1] ? 'on' : ''}><i />{r[0]}</li>)}
+    </ul>
   )
 }
 
@@ -258,7 +273,8 @@ function PhoneSignup({ showToast, onDone, onGoLogin }) {
       </div>
       <div className="aaRow">
         <label>Password&nbsp;<span className="aaReq">*</span></label>
-        <PasswordField value={pw} setValue={setPw} placeholder="Aa + 1 number, min 8 characters" inputRef={pwRef} autoComplete="new-password" onEnter={submit} />
+        <PasswordField value={pw} setValue={setPw} placeholder="" inputRef={pwRef} autoComplete="new-password" onEnter={submit} />
+        <PwRules pw={pw} />
       </div>
       <Social />
       <div className="aaPriv"><p>Your personal data will be used to support your experience throughout this website, to manage access to your account, and for other purposes described in our <a href="/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>.</p></div>

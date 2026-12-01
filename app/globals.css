@@ -2770,3 +2770,12 @@ body:has(.ckPanel.show) .overlay:has(+ .drawer){z-index:699}
 .aaPage .aaPhone .phPre{display:flex;align-items:center;padding:0 10.944px;border:1px solid #ddd;border-right:0;background:#f7f6f7;color:#666;font-size:14.592px;font-weight:300;white-space:nowrap}
 .aaPage .select2-container{z-index:3}
 .aaPage .form .select2-search--dropdown input.select2-search__field{padding:6px 10.944px;border:1px solid #aaa;border-radius:0;line-height:1.8571;color:#000;font-size:14.592px}
+
+/* aa-rules: password checklist */
+.aaPage .aaRules{list-style:none;margin:8px 0 0;padding:0}
+.aaPage .aaRules li{display:flex;align-items:center;gap:8px;font-size:12.5px;line-height:1.9;color:#8a8a8a;transition:color .3s}
+.aaPage .aaRules li i{flex:0 0 16px;width:16px;height:16px;border-radius:50%;border:1.5px solid #c8c8c8;position:relative;transition:background .3s,border-color .3s}
+.aaPage .aaRules li.on{color:#2e9d4f}
+.aaPage .aaRules li.on i{background:#2e9d4f;border-color:#2e9d4f;animation:aaPop .35s ease}
+.aaPage .aaRules li.on i:after{content:'';position:absolute;left:4.5px;top:1.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@keyframes aaPop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
