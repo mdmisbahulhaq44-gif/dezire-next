@@ -337,10 +337,13 @@ export default function CheckoutPanel() {
         orderRef, total: purchaseTotal, methodLabel,
         waUrl: `https://wa.me/${waNumber}?text=${waText}`
       })
-      clearCart()
-      setCoupon(null); setCouponInput(''); setCouponMsg({ text: '', bad: false })
-      setNote(''); setAddress('')
       openSuccess()
+      // empty the cart and the form only after the Thank You page has slid over them
+      setTimeout(() => {
+        clearCart()
+        setCoupon(null); setCouponInput(''); setCouponMsg({ text: '', bad: false })
+        setNote(''); setAddress('')
+      }, 700)
     } catch (err) {
       console.error(err)
       showToast(t('Something went wrong. Please try again.'))
@@ -350,7 +353,7 @@ export default function CheckoutPanel() {
 
   return (
     <>
-      <div className={`panel ckPanel${show ? ' show' : ''}`}>
+      <div className={`panel ckPanel${show || covered ? ' show' : ''}`}>
         <PdTopBar onBack={closePanel} />
         <div className="ckBody">
         <div className="ckHead">
