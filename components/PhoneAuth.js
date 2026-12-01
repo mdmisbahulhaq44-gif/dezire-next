@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import { supabase } from '../lib/supabaseClient'
 import { COUNTRIES, findCountry, flagOf, nationalDigits, validatePhone, phoneEmail } from '../lib/countries'
 import { Social } from './AuthPage'
+import CkSelect from './CkSelect'
 
 // Mobile-number sign-up / login for My Account. The existing email screens are passed in as children
 // and stay exactly as they were; this only adds the "Mobile" side next to them.
@@ -92,16 +93,14 @@ function CountrySheet({ current, onPick, onClose }) {
   )
 }
 
+const COUNTRY_OPTS = COUNTRIES.map(c => ({ value: c.iso, label: c.name + ' (+' + c.dial + ')' }))
+
 function PhoneField({ country, setCountry, value, setValue, inputRef, onEnter, error }) {
-  const [open, setOpen] = useState(false)
   return (
     <>
-      <div className="phRow">
-        <button type="button" className="phCc" onClick={() => setOpen(true)} aria-label="Choose country">
-          <span className="fl">{flagOf(country.iso)}</span>
-          <span>+{country.dial}</span>
-          <svg className="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
-        </button>
+      <CkSelect label="Country" value={country.iso} options={COUNTRY_OPTS} placeholder="Select country" onChange={iso => setCountry(findCountry(iso))} />
+      <div className="phRow aaPhone">
+        <span className="phPre">+{country.dial}</span>
         <input
           ref={inputRef}
           type="tel"
@@ -117,7 +116,6 @@ function PhoneField({ country, setCountry, value, setValue, inputRef, onEnter, e
         />
       </div>
       {error ? <div className="phHint">{error}</div> : null}
-      {open && createPortal(<CountrySheet current={country} onClose={() => setOpen(false)} onPick={c => { setCountry(c); setOpen(false) }} />, document.body)}
     </>
   )
 }
