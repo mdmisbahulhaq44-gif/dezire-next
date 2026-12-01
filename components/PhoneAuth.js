@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { supabase } from '../lib/supabaseClient'
 import { COUNTRIES, findCountry, flagOf, nationalDigits, validatePhone, phoneEmail } from '../lib/countries'
+import { Social } from './AuthPage'
 
 // Mobile-number sign-up / login for My Account. The existing email screens are passed in as children
 // and stay exactly as they were; this only adds the "Mobile" side next to them.
@@ -167,15 +168,19 @@ function PhoneLogin({ showToast, onDone, onGoSignup }) {
   }
 
   return (
-    <form className="form" onSubmit={submit} noValidate>
-      <PhoneField country={country} setCountry={setCountry} value={num} setValue={setNum} onEnter={() => pwRef.current && pwRef.current.focus()} />
-      <PasswordField value={pw} setValue={setPw} placeholder="Password" inputRef={pwRef} autoComplete="current-password" onEnter={submit} />
-      <button className="btn" disabled={busy}>{busy ? 'LOGGING IN...' : 'LOGIN'}</button>
-      <p style={{ fontSize: 11, color: 'var(--muted)', textAlign: 'center', marginTop: 2 }}>Forgot your password? Please contact Support and we will help you.</p>
-      <div style={{ textAlign: 'center', marginTop: 8, paddingTop: 14, borderTop: '1px solid rgba(0,0,0,.08)' }}>
-        <span style={{ fontSize: 12, color: 'var(--muted)' }}>Don&apos;t have an account?{' '}</span>
-        <a href="#" onClick={e => { e.preventDefault(); onGoSignup && onGoSignup() }} style={{ fontSize: 12, color: '#111', fontWeight: 700, textDecoration: 'underline' }}>Create one</a>
+    <form className="form aaForm" onSubmit={submit} noValidate>
+      <div className="aaRow">
+        <label>Mobile number&nbsp;<span className="aaReq">*</span></label>
+        <PhoneField country={country} setCountry={setCountry} value={num} setValue={setNum} onEnter={() => pwRef.current && pwRef.current.focus()} />
       </div>
+      <div className="aaRow">
+        <label>Password&nbsp;<span className="aaReq">*</span></label>
+        <PasswordField value={pw} setValue={setPw} placeholder="" inputRef={pwRef} autoComplete="current-password" onEnter={submit} />
+      </div>
+      <Social />
+      <button className="btn aaBtn" disabled={busy}>{busy ? 'Logging in...' : 'Log in'}</button>
+      <p className="aaLost">Forgot your password? Please contact Support and we will help you.</p>
+      <p className="aaMember">Not a member?{' '}<a href="#" onClick={e => { e.preventDefault(); onGoSignup && onGoSignup() }}>Register</a></p>
     </form>
   )
 }
@@ -237,21 +242,30 @@ function PhoneSignup({ showToast, onDone, onGoLogin }) {
   }
 
   return (
-    <form className="form" onSubmit={submit} noValidate>
-      <input type="text" placeholder="Full name" autoComplete="name" enterKeyHint="next" value={name} onFocus={keepVisible} onChange={e => setName(e.target.value)}
-        onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); numRef.current && numRef.current.focus() } }} />
-      <PhoneField country={country} setCountry={setCountry} value={num} setValue={setNum} inputRef={numRef} onEnter={() => pwRef.current && pwRef.current.focus()} />
+    <form className="form aaForm" onSubmit={submit} noValidate>
+      <div className="aaRow">
+        <label>Full name&nbsp;<span className="aaReq">*</span></label>
+        <input type="text" autoComplete="name" enterKeyHint="next" value={name} onFocus={keepVisible} onChange={e => setName(e.target.value)}
+          onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); numRef.current && numRef.current.focus() } }} />
+      </div>
+      <div className="aaRow">
+        <label>Mobile number&nbsp;<span className="aaReq">*</span></label>
+        <PhoneField country={country} setCountry={setCountry} value={num} setValue={setNum} inputRef={numRef} onEnter={() => pwRef.current && pwRef.current.focus()} />
+      </div>
       <button type="button" className="phRefLink" onClick={openRef}>Have a referral code?</button>
       <div className={`phRef${refOpen ? ' open' : ''}`}>
         <input ref={refInput} type="text" placeholder="CODE" maxLength={6} autoComplete="off" autoCapitalize="characters" spellCheck={false} enterKeyHint="next" value={ref}
           onFocus={keepVisible} onChange={e => setRef(e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase())}
           onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); pwRef.current && pwRef.current.focus() } }} />
       </div>
-      <PasswordField value={pw} setValue={setPw} placeholder="Create password (Aa + 1 number, min 8)" inputRef={pwRef} autoComplete="new-password" onEnter={submit} />
-      <button className="btn" disabled={busy}>{busy ? 'CREATING...' : 'CREATE ACCOUNT'}</button>
-      <div style={{ textAlign: 'center', marginTop: 6 }}>
-        <a href="#" onClick={e => { e.preventDefault(); onGoLogin && onGoLogin() }} style={{ fontSize: 11, color: 'var(--muted)', textDecoration: 'underline' }}>Back to login</a>
+      <div className="aaRow">
+        <label>Password&nbsp;<span className="aaReq">*</span></label>
+        <PasswordField value={pw} setValue={setPw} placeholder="Aa + 1 number, min 8 characters" inputRef={pwRef} autoComplete="new-password" onEnter={submit} />
       </div>
+      <Social />
+      <div className="aaPriv"><p>Your personal data will be used to support your experience throughout this website, to manage access to your account, and for other purposes described in our <a href="/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>.</p></div>
+      <button className="btn aaBtn" disabled={busy}>{busy ? 'Creating...' : 'Register'}</button>
+      <p className="aaMember">Already a member?{' '}<a href="#" onClick={e => { e.preventDefault(); onGoLogin && onGoLogin() }}>Login</a></p>
     </form>
   )
 }

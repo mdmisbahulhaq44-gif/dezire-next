@@ -12,6 +12,8 @@ import AccountMenu from './AccountMenu'
 import { ProfileView, EditProfile } from './ProfileView'
 import AccountSupport from './AccountSupport'
 import AuthSwitch from './PhoneAuth'
+import PdTopBar from './PdTopBar'
+import AuthPage, { Social } from './AuthPage'
 import ReferView from './ReferView'
 
 const ADMIN_EMAIL = "mdmisbahulhaq44@gmail.com"
@@ -461,11 +463,13 @@ export default function AccountPanel() {
   }
 
   const isAdmin = session?.user?.email?.toLowerCase() === ADMIN_EMAIL
+  const aaView = view === 'login' || view === 'signup1' || view === 'signup2' || view === 'forgot'
 
   return (
     <>
-      <div className={`panel${showAccount ? ' show' : ''}${showAccount && view === 'menu' ? ' acMenuOn' : ''}${fadeTick ? (fadeTick % 2 ? ' acFadeA' : ' acFadeB') : ''}`}>
-        {(view !== 'menu' || !realHeader) && (
+      <div className={`panel${showAccount ? ' show' : ''}${showAccount && view === 'menu' ? ' acMenuOn' : ''}${showAccount && aaView ? ' aaOn' : ''}${fadeTick ? (fadeTick % 2 ? ' acFadeA' : ' acFadeB') : ''}`}>
+        {aaView && <PdTopBar onBack={() => backView({ login: 'menu', signup1: 'login', signup2: 'signup1', forgot: 'login' }[view] || 'menu')} />}
+        {!aaView && (view !== 'menu' || !realHeader) && (
           <div className="panelHead acHead">
             {view !== 'menu' && (
               <button type="button" className="acBackBtn" aria-label="Back" onClick={() => backView({ login: 'menu', signup1: 'login', signup2: 'signup1', forgot: 'login', refer: 'menu', orders: 'menu', profile: 'menu', editProfile: 'profile', support: 'menu' }[view] || 'menu')}>
@@ -506,59 +510,85 @@ export default function AccountPanel() {
         )}
 
         {view === 'login' && (
-          <AuthSwitch kind="login" showToast={showToast} onDone={closePanel} onGoSignup={() => navView('signup1')}>
-          <form className="form" onSubmit={login}>
-            <input type="email" placeholder={t("Email address")} required value={loginEmail} onChange={e => setLoginEmail(e.target.value)} />
-            <input type="password" placeholder={t("Password")} required value={loginPassword} onChange={e => setLoginPassword(e.target.value)} />
-            <button className="btn">{t("LOGIN")}</button>
-            <div style={{ textAlign: 'center', marginTop: 4 }}>
-              <a href="#" onClick={e => { e.preventDefault(); navView('forgot') }} style={{ fontSize: 11, color: 'var(--muted)', textDecoration: 'underline' }}>{t('Forgot password?')}</a>
-            </div>
-            <div style={{ textAlign: 'center', marginTop: 14, paddingTop: 14, borderTop: '1px solid rgba(0,0,0,.08)' }}>
-              <span style={{ fontSize: 12, color: 'var(--muted)' }}>{t("Don't have an account?")}{' '}</span>
-              <a href="#" onClick={e => { e.preventDefault(); navView('signup1') }} style={{ fontSize: 12, color: '#111', fontWeight: 700, textDecoration: 'underline' }}>{t('Create one')}</a>
-            </div>
-          </form>
-          </AuthSwitch>
+          <AuthPage>
+            <Social />
+            <h2 className="aaH">{t('Login')}</h2>
+            <AuthSwitch kind="login" showToast={showToast} onDone={closePanel} onGoSignup={() => navView('signup1')}>
+              <form className="form aaForm" onSubmit={login}>
+                <div className="aaRow">
+                  <label htmlFor="aaLe">{t('Email address')}&nbsp;<span className="aaReq">*</span></label>
+                  <input id="aaLe" type="email" autoComplete="email" required value={loginEmail} onChange={e => setLoginEmail(e.target.value)} />
+                </div>
+                <div className="aaRow">
+                  <label htmlFor="aaLp">{t('Password')}&nbsp;<span className="aaReq">*</span></label>
+                  <input id="aaLp" type="password" autoComplete="current-password" required value={loginPassword} onChange={e => setLoginPassword(e.target.value)} />
+                </div>
+                <Social />
+                <button className="btn aaBtn">{t('Log in')}</button>
+                <p className="aaLost"><a href="#" onClick={e => { e.preventDefault(); navView('forgot') }}>{t('Lost your password?')}</a></p>
+                <p className="aaMember">{t('Not a member?')}{' '}<a href="#" onClick={e => { e.preventDefault(); navView('signup1') }}>{t('Register')}</a></p>
+              </form>
+            </AuthSwitch>
+          </AuthPage>
         )}
 
         {view === 'signup1' && (
-          <AuthSwitch kind="signup" showToast={showToast} onDone={closePanel} onGoLogin={() => backView('login')}>
-          <form className="form" onSubmit={sendSignupOtp}>
-            <input type="text" placeholder={t("Full name")} required value={suName} onChange={e => setSuName(e.target.value)} />
-            <input type="email" placeholder={t("Email address")} required value={suEmail} onChange={e => setSuEmail(e.target.value)} />
-            <input type="tel" placeholder={t("Phone number (optional)")} value={suPhone} onChange={e => setSuPhone(e.target.value)} />
-            <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: -6 }}>{t("We'll send a verification code to your email to verify it's you — no password needed.")}</p>
-            <button className="btn" disabled={busy}>{t(busy ? 'SENDING...' : 'SEND CODE')}</button>
-            <div style={{ textAlign: 'center', marginTop: 14 }}>
-              <a href="#" onClick={e => { e.preventDefault(); backView('login') }} style={{ fontSize: 11, color: 'var(--muted)', textDecoration: 'underline' }}>{t('Back to login')}</a>
-            </div>
-          </form>
-          </AuthSwitch>
+          <AuthPage>
+            <Social />
+            <h2 className="aaH">{t('Register')}</h2>
+            <AuthSwitch kind="signup" showToast={showToast} onDone={closePanel} onGoLogin={() => backView('login')}>
+              <form className="form aaForm" onSubmit={sendSignupOtp}>
+                <div className="aaRow">
+                  <label htmlFor="aaSn">{t('Full name')}&nbsp;<span className="aaReq">*</span></label>
+                  <input id="aaSn" type="text" autoComplete="name" required value={suName} onChange={e => setSuName(e.target.value)} />
+                </div>
+                <div className="aaRow">
+                  <label htmlFor="aaSe">{t('Email address')}&nbsp;<span className="aaReq">*</span></label>
+                  <input id="aaSe" type="email" autoComplete="email" required value={suEmail} onChange={e => setSuEmail(e.target.value)} />
+                </div>
+                <div className="aaRow">
+                  <label htmlFor="aaSp">{t('Phone number (optional)')}</label>
+                  <input id="aaSp" type="tel" autoComplete="tel" value={suPhone} onChange={e => setSuPhone(e.target.value)} />
+                </div>
+                <p className="aaNote">{t("We'll send a verification code to your email to verify it's you — no password needed.")}</p>
+                <Social />
+                <div className="aaPriv"><p>{t('Your personal data will be used to support your experience throughout this website, to manage access to your account, and for other purposes described in our')}{' '}<a href="/privacy" target="_blank" rel="noopener noreferrer">{t('privacy policy')}</a>.</p></div>
+                <button className="btn aaBtn" disabled={busy}>{t(busy ? 'Sending...' : 'Register')}</button>
+                <p className="aaMember">{t('Already a member?')}{' '}<a href="#" onClick={e => { e.preventDefault(); backView('login') }}>{t('Login')}</a></p>
+              </form>
+            </AuthSwitch>
+          </AuthPage>
         )}
 
         {view === 'signup2' && (
-          <form className="form" onSubmit={verifySignupOtp}>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 2 }}>{t('Enter the code we sent to')}</p>
-            <p style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>{pendingSignup?.email}</p>
-            <OtpBoxes value={suOtp} onChange={setSuOtp} />
-            <button className="btn" disabled={busy}>{t(busy ? 'VERIFYING...' : 'VERIFY & CREATE ACCOUNT')}</button>
-            <div style={{ textAlign: 'center', marginTop: 14, display: 'flex', justifyContent: 'center', gap: 18 }}>
-              <a href="#" onClick={e => { e.preventDefault(); sendSignupOtp(e) }} style={{ fontSize: 11, color: 'var(--muted)', textDecoration: 'none' }}>{t('Resend code')}</a>
-              <a href="#" onClick={e => { e.preventDefault(); setView('signup1') }} style={{ fontSize: 11, color: 'var(--muted)', textDecoration: 'none' }}>{t('Change email')}</a>
-            </div>
-          </form>
+          <AuthPage>
+            <h2 className="aaH">{t('Verify Email')}</h2>
+            <form className="form aaForm" onSubmit={verifySignupOtp}>
+              <p className="aaNote">{t('Enter the code we sent to')}</p>
+              <p className="aaNote" style={{ fontWeight: 700 }}>{pendingSignup?.email}</p>
+              <OtpBoxes value={suOtp} onChange={setSuOtp} />
+              <button className="btn aaBtn" disabled={busy}>{t(busy ? 'Verifying...' : 'Verify & create account')}</button>
+              <p className="aaMember">
+                <a href="#" onClick={e => { e.preventDefault(); sendSignupOtp(e) }}>{t('Resend code')}</a>{' · '}
+                <a href="#" onClick={e => { e.preventDefault(); setView('signup1') }}>{t('Change email')}</a>
+              </p>
+            </form>
+          </AuthPage>
         )}
 
         {view === 'forgot' && (
-          <form className="form" onSubmit={e => e.preventDefault()}>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 6 }}>{t("Enter your account email and we'll send you a password reset link.")}</p>
-            <input type="email" placeholder={t("Email address")} required value={forgotEmail} onChange={e => setForgotEmail(e.target.value)} />
-            <button className="btn" type="button" onClick={sendPasswordReset}>{t('SEND RESET LINK')}</button>
-            <div style={{ textAlign: 'center', marginTop: 4 }}>
-              <a href="#" onClick={e => { e.preventDefault(); backView('login') }} style={{ fontSize: 11, color: 'var(--muted)', textDecoration: 'underline' }}>{t('Back to login')}</a>
-            </div>
-          </form>
+          <AuthPage>
+            <h2 className="aaH">{t('Lost your password?')}</h2>
+            <form className="form aaForm" onSubmit={e => e.preventDefault()}>
+              <p className="aaNote">{t("Enter your account email and we'll send you a password reset link.")}</p>
+              <div className="aaRow">
+                <label htmlFor="aaFe">{t('Email address')}&nbsp;<span className="aaReq">*</span></label>
+                <input id="aaFe" type="email" autoComplete="email" required value={forgotEmail} onChange={e => setForgotEmail(e.target.value)} />
+              </div>
+              <button className="btn aaBtn" type="button" onClick={sendPasswordReset}>{t('Send reset link')}</button>
+              <p className="aaMember"><a href="#" onClick={e => { e.preventDefault(); backView('login') }}>{t('Back to login')}</a></p>
+            </form>
+          </AuthPage>
         )}
 
         {view === 'support' && <AccountSupport />}

@@ -2688,3 +2688,55 @@ body:has(.ckPanel.show) .overlay:has(+ .drawer){z-index:699}
 /* gorurghash match: dropdown search box (select2 base border #aaa, Astra line-height 1.8571 => 41px box) and chosen-name colour #444 */
 .ckPanel .select2-search--dropdown .select2-search__field{border-color:#aaa;line-height:1.8571}
 .ckPanel .select2-selection__rendered{color:#444}
+
+/* aa-auth: login / register page like the reference */
+.aaPage ul.the_champ_login_ul{list-style:none!important;padding-left:0!important}
+.aaPage ul.the_champ_login_ul{margin:3px 0!important}
+.aaPage ul.the_champ_login_ul li{background:none;float:left;padding:0!important;margin:0!important;border:0!important;width:auto!important;clear:none!important;list-style-type:none!important}
+.aaPage .theChampLoginSvg{-webkit-box-sizing:content-box;-moz-box-sizing:border-box;box-sizing:content-box;width:100%;height:100%;background-position:center!important}
+.aaPage .theChampGoogleLoginSvg{background-size:111%!important;background:url('data:image/svg+xml;charset=utf8,%3Csvg%20width%3D%22100%25%22%20height%3D%22100%25%22%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20xmlns%3Axlink%3D%27http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%27%20viewBox%3D%27-9%20-9%2066%2066%27%3E%3Cdefs%3E%3Cpath%20id%3D%27a%27%20d%3D%27M44.5%2020H24v8.5h11.8C34.7%2033.9%2030.1%2037%2024%2037c-7.2%200-13-5.8-13-13s5.8-13%2013-13c3.1%200%205.9%201.1%208.1%202.9l6.4-6.4C34.6%204.1%2029.6%202%2024%202%2011.8%202%202%2011.8%202%2024s9.8%2022%2022%2022c11%200%2021-8%2021-22%200-1.3-.2-2.7-.5-4z%27%2F%3E%3C%2Fdefs%3E%3CclipPath%20id%3D%27b%27%3E%3Cuse%20xlink%3Ahref%3D%27%23a%27%20overflow%3D%27visible%27%2F%3E%3C%2FclipPath%3E%3Cpath%20clip-path%3D%27url%28%23b%29%27%20fill%3D%27%23FBBC05%27%20d%3D%27M0%2037V11l17%2013z%27%2F%3E%3Cpath%20clip-path%3D%27url%28%23b%29%27%20fill%3D%27%23EA4335%27%20d%3D%27M0%2011l17%2013%207-6.1L48%2014V0H0z%27%2F%3E%3Cpath%20clip-path%3D%27url%28%23b%29%27%20fill%3D%27%2334A853%27%20d%3D%27M0%2037l30-23%207.9%201L48%200v48H0z%27%2F%3E%3Cpath%20clip-path%3D%27url%28%23b%29%27%20fill%3D%27%234285F4%27%20d%3D%27M48%2048L17%2024l-4-3%2035-10z%27%2F%3E%3C%2Fsvg%3E') left no-repeat}
+.aaPage .theChampFacebookLoginSvg{background-size:147%!important;padding-top:5px;background:url('data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20viewBox%3D%22-5%20-5%2042%2042%22%3E%3Cpath%20d%3D%22M17.78%2027.5V17.008h3.522l.527-4.09h-4.05v-2.61c0-1.182.33-1.99%202.023-1.99h2.166V4.66c-.375-.05-1.66-.16-3.155-.16-3.123%200-5.26%201.905-5.26%205.405v3.016h-3.53v4.09h3.53V27.5h4.223z%22%20fill%3D%22%23218cf2%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E') left no-repeat}
+.aaPage .theChampLogin{padding:0!important;margin:2px;height:35px;width:35px;float:left;cursor:pointer;border:none}
+.aaPage ul.the_champ_login_ul li:before{content:none!important}
+.aaPage .theChampFacebookBackground{background-color:#4267B2}
+.aaPage .theChampGoogleBackground{background-color:white;box-sizing:border-box;border:1px #4184F3 solid}
+.aaPage .theChampFacebookLogoContainer{display:block;width:25px;height:25px;border-radius:999px;background-color:white;margin:5px auto;}
+.panel.aaOn{background:#fff;padding:0 0 0}
+.aaOn .pdTopBar{position:relative;height:70px;margin:0;padding:0 20px;background:#fff;border:0}
+.aaOn .pdTopBar::after{display:none}
+.aaOn .pdTopBar>.pdTopBtn:first-child{display:none}
+.aaPage{font-size:14.592px;line-height:1.88;font-weight:300;color:#000;text-align:left;background:#fff}
+.aaPage *{box-sizing:border-box}
+.aaPage .aaBan{position:relative;background:#fff}
+.aaPage .aaBan:before{content:'';position:absolute;left:0;right:0;top:0;bottom:0;background-image:linear-gradient(180deg,#000 0%,#54595f 100%);opacity:.5}
+.aaPage .aaBanIn{position:relative;padding:50px}
+.aaPage .aaBan h1{margin:0 0 20px;text-align:center;color:#fff;font-family:LatoRef,Lato,sans-serif;font-size:30px;font-weight:300;line-height:1.4em;letter-spacing:0;text-transform:none}
+.aaPage .aaDiv{padding:5px 0}
+.aaPage .aaDiv span{display:block;width:100px;margin:0 auto;border-top:2px solid #fff}
+.aaPage .aaSec{background:#fff;padding:90px 10px}
+.aaPage .aaBox{max-width:540px;margin:29.184px auto;border:1px solid #ddd;padding:40px;border-radius:3px;background:#fff}
+.aaPage .aaH{margin:0 0 1.5em;text-align:center;color:#000;font-family:LatoRef,Lato,sans-serif;font-size:1.625rem;font-weight:700;line-height:1.3em;letter-spacing:0;text-transform:none}
+.aaPage .the_champ_social_login_title{color:#000;font-size:14.592px;font-weight:300;line-height:1.88}
+.aaPage .form{display:block}
+.aaPage .aaRow{margin:0 0 20px;padding:3px}
+.aaPage .aaRow>label{display:block;margin:0;padding:0;font-size:13.1328px;font-weight:700;line-height:2;letter-spacing:0;text-transform:none;color:#000}
+.aaPage .aaReq{color:red;font-weight:700}
+.aaPage .form input:not([type=checkbox]){display:block;width:100%;height:auto;margin:0;padding:10.944px;background:#fff;border:1px solid #ddd;border-radius:0;color:#666;font-size:14.592px;font-weight:300;line-height:1;outline:0;box-shadow:none;-webkit-appearance:none;appearance:none;text-transform:none;letter-spacing:0}
+.aaPage .form input:not([type=checkbox]):focus{border-color:#0170B9;background-color:#fff}
+.aaPage .phRow{gap:6px}
+.aaPage .phRow input{flex:1;min-width:0}
+.aaPage .phCc{border-radius:0;border:1px solid #ddd;font-size:14.592px;font-weight:300;color:#666;padding:0 10px}
+.aaPage .phPw input{padding-right:62px}
+.aaPage .phTabs{background:none;border-radius:0;padding:0;margin:0 0 20px;border-bottom:1px solid #ddd}
+.aaPage .phTabs button{border-radius:0;padding:8px 0;font-size:14.592px;font-weight:300;color:#666;background:none;box-shadow:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+.aaPage .phTabs button.on{color:#000;background:none;box-shadow:none;border-bottom-color:#000;font-weight:700}
+.aaPage .btn.aaBtn{display:block;width:100%;margin:1.5em 0 0;padding:8px;border:0;border-radius:12px;background:#000;color:#fff;font-family:inherit;font-size:100%;font-weight:700;line-height:1;letter-spacing:0;text-transform:none;text-align:center;cursor:pointer}
+.aaPage .btn.aaBtn:disabled{opacity:.5;cursor:not-allowed}
+.aaPage .aaLost{margin:1.5em 0 0;text-align:center;font-size:14.592px;line-height:1.88;color:#000}
+.aaPage .aaLost a,.aaPage .aaMember a,.aaPage .aaPriv a{color:#000;text-decoration:underline}
+.aaPage .aaMember{margin:1.5em 0 0;text-align:center;font-size:14.592px;line-height:1.88;color:#000}
+.aaPage .aaNote,.aaPage .aaPriv p{margin:0 0 .5em;font-size:14.592px;font-weight:300;line-height:1.88;color:#000}
+.aaPage .aaPriv{margin:0 0 6px}
+.aaPage .phRefLink{font-size:14.592px;color:#000}
+.aaPage .phHint{font-size:12px}
+.aaPage .theChampFacebookBackground{background-color:#218cf2!important}
