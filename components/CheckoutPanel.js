@@ -33,6 +33,7 @@ export default function CheckoutPanel() {
   const { cart, cartSubtotal, activePanel, closePanel, clearCart, showToast, setLastOrder, openSuccess, lastOrder, paymentReturn, openAccount, t } = useShop()
   const show = activePanel === 'checkout'
   const showSuccess = activePanel === 'success'
+  const covered = showSuccess
   const tyOrder = showSuccess ? (paymentReturn ? (paymentReturn.isPaid ? paymentReturn.orderRef : null) : (lastOrder ? lastOrder.orderRef : null)) : null
 
   const [loaded, setLoaded] = useState(false)
