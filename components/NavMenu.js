@@ -7,7 +7,7 @@ import DrawerTree from './DrawerTree'
 
 // Menu like the reference (gorurghash.com): a light list that drops down right under the header, over the page (no dimming); rows with a chevron open their categories
 export default function NavMenu() {
-  const { drawerOpen, closeDrawer, openAbout, t } = useShop()
+  const { drawerOpen, closeDrawer, t } = useShop()
   const pathname = usePathname()
   const close = () => closeDrawer()
   const cls = p => 'nmLink' + (pathname === p ? ' on' : '')
@@ -33,7 +33,7 @@ export default function NavMenu() {
         <DrawerTree gender="men" label="Men" onNavigate={go} />
         <Link className="nmLink" href="/#women" data-no-vt="1" onClick={() => go('/#women')}>{t('Accessories')}</Link>
         <Link className="nmLink" href="/#new" data-no-vt="1" onClick={() => go('/#new')}>{t('Sale')}</Link>
-        <a className="nmLink" href="#" onClick={e => { e.preventDefault(); close(); openAbout() }}>{t('About Us')}</a>
+        <Link className={cls('/about')} href="/about" data-no-vt="1" onClick={() => go('/about')}>{t('About Us')}</Link>
       </div>
     </div>
   )

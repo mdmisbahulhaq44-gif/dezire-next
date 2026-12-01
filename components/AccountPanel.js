@@ -57,7 +57,7 @@ export default function AccountPanel() {
   const router = useRouter()
   const pathname = usePathname()
   const navTo = useRef(null)
-  const { activePanel, closePanel, hidePanel, showToast: rawToast, openReset, openTrack, openWishlist, openAbout, openSearch, openCart, openAccount, cartCount, fadeSwap, t, lang } = useShop()
+  const { activePanel, closePanel, hidePanel, showToast: rawToast, openReset, openTrack, openWishlist, openSearch, openCart, openAccount, cartCount, fadeSwap, t, lang } = useShop()
   const showAccount = activePanel === 'account'
   const showReset = activePanel === 'reset'
   // translate toast text (the part after a colon is the server's own message and stays as is)
@@ -462,6 +462,7 @@ export default function AccountPanel() {
     )
   }
 
+  const goPage = path => { const target = path.split('?')[0]; navTo.current = target; window.__dzFromAccount = target; window.__dzRet = { from: pathname, to: target }; document.documentElement.setAttribute('data-nav', '1'); router.push(path); setTimeout(() => { if (navTo.current === target) window.location.assign(path) }, 4000) }
   const isAdmin = session?.user?.email?.toLowerCase() === ADMIN_EMAIL
   const aaView = view === 'login' || view === 'signup1' || view === 'signup2' || view === 'forgot'
 
@@ -503,8 +504,8 @@ export default function AccountPanel() {
             onRefer={() => navView(session ? 'refer' : 'login')}
             onOrders={() => { if (session) navView('orders'); else { closePanel(); if (openTrack) openTrack() } }}
             onLogout={logout}
-            go={path => { const target = path.split('?')[0]; navTo.current = target; window.__dzFromAccount = target; window.__dzRet = { from: pathname, to: target }; document.documentElement.setAttribute('data-nav', '1'); router.push(path); setTimeout(() => { if (navTo.current === target) window.location.assign(path) }, 4000) }}
-            openPanel={name => { if (name === 'wishlist' && openWishlist) openWishlist(); if (name === 'about' && openAbout) openAbout() }}
+            go={goPage}
+            openPanel={name => { if (name === 'wishlist' && openWishlist) openWishlist(); if (name === 'about') goPage('/about') }}
             showToast={showToast}
           />
         )}
